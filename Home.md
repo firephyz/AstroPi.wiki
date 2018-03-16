@@ -8,5 +8,8 @@ Once the project is completed, I would like it to operate similar to popular mob
 * Use velocity data and orbit approximations to project the target's orbit onto the display as well. Imagine zooming in on Jupiter for example and seeing the orbits of all of it's moons.
 * Unrelated to actual functionality, I've considered manufacturing a 3D case for the final device as well.
 
+# Overall Mechanics and Control Flow
+
+
 # Current Status
 Presently, I've developed the main architecture of the design and I've been working on getting the various components talking to each other. Once this is complete, I'll proceed with developing the code that glues all of the components together and begins accomplishing some of my goals listed above.
