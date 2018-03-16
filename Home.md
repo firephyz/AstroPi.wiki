@@ -2,6 +2,7 @@
 
 #  AstroPi Solar System Viewer
 The AstroPi is an embedded system for viewing and exploring the solar system and observing the various objects that inhabit it such as planets, moons and human satellites. It is intended to be both an exercise in embedded system design and also a exploration in various personal hobbies of my own. As a whole, it merges together two microcontroller boards, the Raspberry Pi 3 and the Arduino Uno while also utilizing various input devices such as a turn dial, joystick and push buttons.
+
 Once the project is completed, I would like it to operate similar to popular mobile apps and desktop virtual planetariums within which you can view the solar system as if you were looking through a telescope. The main difference however is that this would be a device dedicated entirely for that purpose. It's almost as if you have a GameBoy available for viewing the solar system. Some features I plan to add are:
 * Retrieve real-time telemetry data from NASA's SPICE Toolkit. This is a collection of various language APIs and functions for gathering information on different bodies in our solar system.
 * Be able to lock onto a particular target, track it as it moves in real time and zoom in to view it's size and moons. In the case that the target is a human satellite like the International Space Station, you could use this device to pinpoint where the target is above you in the sky. 
@@ -11,6 +12,7 @@ Once the project is completed, I would like it to operate similar to popular mob
 # Overall Mechanics and Control Flow
 ![](https://github.com/firephyz/AstroPi/blob/master/block_diagram.PNG)
 The project consists of 3 main components, the Raspberry Pi 3, the Arduino Uno and the Waveshare 4" TFT LCD display. In addition, I have 3 different input components: an analog joystick, a 20-position rotary turn dial and 2 push buttons. As some of these input devices are analog, I cannot use the Raspberry Pi to interface with them directly. Instead, I use the Arduino as a sort of slave device which gathers and packages input events into well defined, digital packets to be sent to the Pi. The Raspberry Pi meanwhile, will be in charge of gathering the telemetry data from NASA's SPICE toolkit and rendering that data to the LCD display. In the event that the Pi receives an input packet from the Arduino, it will process that event and change the display/behavior accordingly.
+
 The analog joystick will be used to pan the "telescope" left, right, up and down. The rotary turn dial will be used in conjunction with that to zoom in and out on various targets. Finally, the push buttons will likely be used for target locking, selection and general interface control. The exact function of these devices is still to be determined. 
 
 # Current Status
@@ -18,4 +20,5 @@ Presently, I've developed the main architecture of the design and I've been work
 
 # Challenges Ahead
 Speaking of communication between the two microcontrollers, my largest hurdle that I'm trying to overcome right now is get input handling done with the Raspberry Pi at the kernel level. As the demo currently stands, the Pi simply polls the data ready line to see if there are any input events waiting. Eventually, I hope to migrate this code into it's own dedicated, small kernel module. The principle advantage of this approach is that I can make the input handler interrupt driven; I won't have to worry about losing an event packet that might have been passed by because of an inefficiency with polling.
+
 Aside from the input, I also need to finish writing the display driver/library that I'll be using and I'll need to work on getting the rendering engine up and running. This part will be crucial once I am able to gather data from the SPICE database. 
