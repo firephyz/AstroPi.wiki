@@ -9,7 +9,7 @@ Once the project is completed, I would like it to operate similar to popular mob
 * Unrelated to actual functionality, I've considered manufacturing a 3D case for the final device as well.
 
 # Overall Mechanics and Control Flow
-![](https://github.com/firephyz/AstroPi/block_diagram.PNG)
+![](https://github.com/firephyz/AstroPi/blob/master/block_diagram.PNG)
 
 # Current Status
 Presently, I've developed the main architecture of the design and I've been working on getting the various components talking to each other. Once this is complete, I'll proceed with developing the code that glues all of the components together and begins accomplishing some of my goals listed above.
