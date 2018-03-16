@@ -18,3 +18,4 @@ Presently, I've developed the main architecture of the design and I've been work
 
 # Challenges Ahead
 Speaking of communication between the two microcontrollers, my largest hurdle that I'm trying to overcome right now is get input handling done with the Raspberry Pi at the kernel level. As the demo currently stands, the Pi simply polls the data ready line to see if there are any input events waiting. Eventually, I hope to migrate this code into it's own dedicated, small kernel module. The principle advantage of this approach is that I can make the input handler interrupt driven; I won't have to worry about losing an event packet that might have been passed by because of an inefficiency with polling.
+Aside from the input, I also need to finish writing the display driver/library that I'll be using and I'll need to work on getting the rendering engine up and running. This part will be crucial once I am able to gather data from the SPICE database. 
